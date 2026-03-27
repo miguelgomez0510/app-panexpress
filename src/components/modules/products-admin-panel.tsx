@@ -2,6 +2,8 @@
 
 import { useMemo, useState, useTransition } from "react";
 
+import { FormSection } from "@/components/ui/form-section";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { barProductNames, manualReviewProductNames } from "@/lib/product-catalog.generated";
 import { Product } from "@/lib/types";
 import { formatCurrency } from "@/lib/format";
@@ -68,47 +70,51 @@ export function ProductsAdminPanel({
           </p>
         </div>
         <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl bg-stone-50 px-4 py-3 text-sm">
+          <div className="rounded-2xl border border-[rgba(32,26,18,0.08)] bg-[#fcfaf5] px-4 py-3 text-sm">
             <p className="text-stone-500">Productos</p>
             <p className="mt-1 text-xl font-semibold text-stone-950">{products.length}</p>
           </div>
-          <div className="rounded-2xl bg-amber-50 px-4 py-3 text-sm">
+          <div className="rounded-2xl border border-[rgba(169,131,56,0.18)] bg-[#fbf3de] px-4 py-3 text-sm">
             <p className="text-stone-500">Barras</p>
             <p className="mt-1 text-xl font-semibold text-stone-950">{barProductNames.length}</p>
           </div>
-          <div className="rounded-2xl bg-rose-50 px-4 py-3 text-sm">
+          <div className="rounded-2xl border border-[rgba(157,86,74,0.14)] bg-rose-50/70 px-4 py-3 text-sm">
             <p className="text-stone-500">Revision manual</p>
             <p className="mt-1 text-xl font-semibold text-stone-950">{manualReviewProductNames.length}</p>
           </div>
         </div>
       </div>
 
-      <div className="mt-5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <input
-          value={filter}
-          onChange={(event) => setFilter(event.target.value)}
-          placeholder="Filtrar por nombre, categoria o codigo"
-          className="w-full rounded-2xl border border-stone-200 bg-white px-4 py-3 text-sm lg:max-w-sm"
-        />
-        <div className="flex flex-wrap gap-2 text-xs">
-          <span className="rounded-full bg-amber-100 px-3 py-1 font-semibold text-amber-700">Barras: publico 3000 / tienda 2000</span>
-          <span className="rounded-full bg-teal-100 px-3 py-1 font-semibold text-teal-700">Estandar: publico 400 / tienda 300</span>
-        </div>
+      <div className="mt-5">
+        <FormSection title="Filtro y referencias" description="Busqueda rapida y reglas comerciales base.">
+          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+            <input
+              value={filter}
+              onChange={(event) => setFilter(event.target.value)}
+              placeholder="Filtrar por nombre, categoria o codigo"
+              className="w-full rounded-2xl px-4 py-3 text-sm lg:max-w-sm"
+            />
+            <div className="flex flex-wrap gap-2 text-xs">
+              <StatusBadge label="Barras 3000 / 2000" tone="brand" />
+              <StatusBadge label="Estandar 400 / 300" tone="neutral" />
+            </div>
+          </div>
+        </FormSection>
       </div>
       {feedback ? <p className="mt-3 text-sm text-stone-600">{feedback}</p> : null}
 
       <div className="mt-5 overflow-x-auto">
         <table className="min-w-full text-left text-sm">
           <thead>
-            <tr className="border-b border-stone-200 text-stone-500">
-              <th className="px-3 py-3 font-medium">Producto</th>
-              <th className="px-3 py-3 font-medium">Categoria</th>
-              <th className="px-3 py-3 font-medium">Unidad</th>
-              <th className="px-3 py-3 font-medium">Publico</th>
-              <th className="px-3 py-3 font-medium">Tienda</th>
-              <th className="px-3 py-3 font-medium">Estado</th>
-              <th className="px-3 py-3 font-medium">Notas</th>
-              <th className="px-3 py-3 font-medium">Guardar</th>
+            <tr className="border-b border-[rgba(32,26,18,0.08)] text-stone-500">
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Producto</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Categoria</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Unidad</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Publico</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Tienda</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Estado</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Notas</th>
+              <th className="px-3 py-3 text-[11px] font-semibold uppercase tracking-[0.14em]">Guardar</th>
             </tr>
           </thead>
           <tbody>
@@ -117,7 +123,7 @@ export function ProductsAdminPanel({
               const needsReview = manualReviewProductNames.includes(product.name as (typeof manualReviewProductNames)[number]);
 
               return (
-                <tr key={product.id} className="border-b border-stone-100 align-top">
+                <tr key={product.id} className="border-b border-[rgba(32,26,18,0.06)] align-top">
                   <td className="px-3 py-4">
                     <p className="font-semibold text-stone-900">{product.name}</p>
                     <p className="text-stone-500">{product.code ?? "Sin codigo"}</p>
@@ -130,7 +136,7 @@ export function ProductsAdminPanel({
                       min={0}
                       value={product.publicPrice}
                       onChange={(event) => updatePrice(product.id, "publicPrice", Number(event.target.value))}
-                      className="w-28 rounded-xl border border-stone-200 bg-white px-3 py-2"
+                      className="w-28 rounded-xl px-3 py-2"
                     />
                     <p className="mt-1 text-xs text-stone-500">{formatCurrency(product.publicPrice)}</p>
                   </td>
@@ -140,16 +146,14 @@ export function ProductsAdminPanel({
                       min={0}
                       value={product.storePrice}
                       onChange={(event) => updatePrice(product.id, "storePrice", Number(event.target.value))}
-                      className="w-28 rounded-xl border border-stone-200 bg-white px-3 py-2"
+                      className="w-28 rounded-xl px-3 py-2"
                     />
                     <p className="mt-1 text-xs text-stone-500">{formatCurrency(product.storePrice)}</p>
                   </td>
                   <td className="px-3 py-4">
                     <div className="flex flex-col gap-2">
-                      {isBar ? <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">Barra</span> : <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-semibold text-teal-700">Estandar</span>}
-                      <span className={`rounded-full px-3 py-1 text-xs font-semibold ${product.isActive ? "bg-emerald-100 text-emerald-700" : "bg-stone-200 text-stone-700"}`}>
-                        {product.isActive ? "Activo" : "Inactivo"}
-                      </span>
+                      <StatusBadge label={isBar ? "Barra" : "Estandar"} tone={isBar ? "brand" : "neutral"} />
+                      <StatusBadge label={product.isActive ? "Activo" : "Inactivo"} tone={product.isActive ? "success" : "warning"} />
                     </div>
                   </td>
                   <td className="px-3 py-4 text-stone-600">
@@ -160,7 +164,7 @@ export function ProductsAdminPanel({
                       type="button"
                       onClick={() => savePricing(product)}
                       disabled={isPending}
-                      className="rounded-xl border border-stone-300 px-3 py-2 text-xs font-semibold text-stone-700 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="rounded-xl border border-[rgba(32,26,18,0.12)] bg-white px-3 py-2 text-xs font-semibold text-stone-700 hover:border-brand disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       {isPending ? "Guardando..." : "Guardar"}
                     </button>

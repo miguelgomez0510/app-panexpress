@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f3f5f1;
-  --surface: #fcfdfb;
-  --surface-strong: #ffffff;
-  --foreground: #18201c;
-  --muted: #61706a;
-  --line: rgba(21, 34, 28, 0.1);
-  --brand: #1f6b59;
-  --brand-strong: #164c40;
-  --accent: #dfc895;
-  --sales: #1f6b59;
-  --production: #5d8b43;
-  --inventory: #b58a2f;
-  --expenses: #8b5c42;
-  --alert: #b84f4d;
-  --success: #2b7a64;
-  --danger: #b84f4d;
-  --warning: #b58a2f;
-  --shadow: 0 28px 70px rgba(33, 47, 40, 0.08);
+  --background: #f5f1e8;
+  --surface: rgba(255, 252, 247, 0.92);
+  --surface-strong: #fffdfa;
+  --foreground: #171412;
+  --muted: #73695d;
+  --line: rgba(36, 28, 18, 0.1);
+  --brand: #a98338;
+  --brand-strong: #876826;
+  --accent: #f1e0b4;
+  --sales: #201b17;
+  --production: #8f6b2d;
+  --inventory: #b18a45;
+  --expenses: #7d5744;
+  --alert: #9d564a;
+  --success: #2f6b57;
+  --danger: #9d564a;
+  --warning: #a98338;
+  --shadow: 0 24px 60px rgba(28, 22, 17, 0.08);
 }
 
 @theme inline {
@@ -49,9 +49,9 @@
 
 html {
   background:
-    radial-gradient(circle at top left, rgba(31, 107, 89, 0.12), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(223, 200, 149, 0.22), transparent 28%),
-    linear-gradient(180deg, #f8faf7 0%, #eef2ed 100%);
+    radial-gradient(circle at top left, rgba(169, 131, 56, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(28, 22, 18, 0.07), transparent 26%),
+    linear-gradient(180deg, #fbf7f1 0%, #f2ece2 100%);
 }
 
 body {
@@ -75,19 +75,19 @@ textarea {
 }
 
 ::selection {
-  background: rgba(31, 107, 89, 0.18);
+  background: rgba(169, 131, 56, 0.24);
 }
 
 .panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 251, 248, 0.9));
+  background: linear-gradient(180deg, rgba(255, 253, 249, 0.98), rgba(250, 246, 239, 0.92));
   border: 1px solid var(--line);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(18px);
+  backdrop-filter: blur(16px);
 }
 
 .soft-panel {
-  background: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(21, 34, 28, 0.08);
+  background: rgba(255, 251, 244, 0.74);
+  border: 1px solid rgba(36, 28, 18, 0.08);
 }
 
 .dashboard-grid {
@@ -100,12 +100,51 @@ textarea {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(21, 34, 28, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(21, 34, 28, 0.03) 1px, transparent 1px);
-  background-size: 24px 24px;
+    linear-gradient(rgba(36, 28, 18, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(36, 28, 18, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
   mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.28), transparent 92%);
 }
 
 .text-balance {
   text-wrap: balance;
+}
+
+input,
+select,
+textarea {
+  border: 1px solid rgba(36, 28, 18, 0.12);
+  background: rgba(255, 255, 255, 0.86);
+  color: var(--foreground);
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #948779;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(169, 131, 56, 0.55);
+  box-shadow: 0 0 0 4px rgba(169, 131, 56, 0.12);
+  background: #fffdfa;
+}
+
+button {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
 }

@@ -1,6 +1,7 @@
 import Link from "next/link";
 
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { NavLink } from "@/components/layout/nav-link";
 import { logoutAction } from "@/lib/auth";
 import { navItems } from "@/lib/navigation";
 import { AuthorizationContext, canAccessDashboard, hasAnyPermission } from "@/lib/rbac";
@@ -54,31 +55,34 @@ export function AppShell({
   return (
     <AuthProvider value={context}>
       <div className="dashboard-grid min-h-screen bg-transparent">
-        <div className="mx-auto grid min-h-screen max-w-[1680px] gap-5 px-4 py-4 lg:grid-cols-[96px_minmax(0,1fr)] lg:px-6">
-          <aside className="panel sticky top-4 hidden h-[calc(100vh-2rem)] rounded-[36px] px-3 py-4 lg:flex lg:flex-col lg:items-center">
-            <div className="mb-6 flex h-14 w-14 items-center justify-center rounded-[22px] bg-stone-950 text-lg font-semibold text-white shadow-[0_18px_40px_rgba(24,32,28,0.2)]">
-              PE
+        <div className="mx-auto grid min-h-screen max-w-[1680px] gap-5 px-4 py-4 lg:grid-cols-[288px_minmax(0,1fr)] lg:px-6">
+          <aside className="panel sticky top-4 hidden h-[calc(100vh-2rem)] rounded-[32px] p-5 lg:flex lg:flex-col">
+            <div className="mb-8 flex items-center gap-3">
+              <div className="flex h-14 w-14 items-center justify-center rounded-[20px] bg-stone-950 text-lg font-semibold text-[#f4e5bf] shadow-[0_18px_40px_rgba(24,24,21,0.16)]">
+                PE
+              </div>
+              <div>
+                <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-brand">Pan Express</p>
+                <p className="mt-1 text-base font-semibold text-stone-950">Control empresarial</p>
+              </div>
             </div>
 
-            <nav className="flex w-full flex-1 flex-col items-center gap-2 overflow-y-auto">
+            <nav className="flex w-full flex-1 flex-col gap-1.5 overflow-y-auto">
               {allowedItems.map((item) => (
-                <Link key={item.href} href={item.href} className="group flex w-full flex-col items-center gap-2 rounded-[22px] px-2 py-3 text-stone-500 transition hover:bg-white hover:text-stone-900">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-stone-100 text-stone-700 transition group-hover:bg-brand group-hover:text-white">
+                <NavLink key={item.href} href={item.href} label={item.label}>
                     <AppIcon module={item.module} />
-                  </span>
-                  <span className="text-center text-[11px] font-semibold leading-4">{item.label}</span>
-                </Link>
+                </NavLink>
               ))}
             </nav>
 
-            <div className="mt-4 w-full rounded-[24px] bg-stone-950 px-3 py-4 text-center text-stone-50">
-              <p className="text-xs uppercase tracking-[0.24em] text-stone-400">Rol</p>
-              <p className="mt-2 text-sm font-semibold">{context.role.name}</p>
-              <p className="mt-1 text-xs text-stone-300">{context.user.fullName}</p>
+            <div className="mt-5 rounded-[24px] border border-[rgba(32,26,18,0.08)] bg-[#1d1916] px-4 py-4 text-stone-50">
+              <p className="text-[11px] uppercase tracking-[0.24em] text-[#cfbb8f]">Sesion activa</p>
+              <p className="mt-2 text-sm font-semibold">{context.user.fullName}</p>
+              <p className="mt-1 text-sm text-stone-300">{context.role.name}</p>
             </div>
 
             <form action={logoutAction} className="mt-3 w-full">
-              <button type="submit" className="w-full rounded-[20px] border border-stone-300 px-3 py-3 text-sm font-semibold text-stone-700 transition hover:border-stone-400 hover:bg-stone-50">
+              <button type="submit" className="w-full rounded-[18px] border border-[rgba(32,26,18,0.14)] bg-white/75 px-3 py-3 text-sm font-semibold text-stone-700 hover:border-brand hover:bg-white">
                 Salir
               </button>
             </form>
@@ -92,12 +96,12 @@ export function AppShell({
                   <h1 className="text-lg font-semibold text-stone-950">{context.user.fullName}</h1>
                   <p className="text-sm text-stone-500">{context.role.name}</p>
                 </div>
-                <span className="rounded-full bg-stone-100 px-3 py-2 text-xs font-semibold text-stone-600">Menu</span>
+                <span className="rounded-full border border-[rgba(32,26,18,0.08)] bg-[#f8f2e8] px-3 py-2 text-xs font-semibold text-stone-700">Menu</span>
               </summary>
-              <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-4">
+              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
                 {allowedItems.map((item) => (
-                  <Link key={item.href} href={item.href} className="rounded-[22px] bg-white px-3 py-3 text-center text-sm font-medium text-stone-700">
-                    <span className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-stone-100 text-stone-700">
+                  <Link key={item.href} href={item.href} className="rounded-[22px] border border-[rgba(32,26,18,0.08)] bg-white/85 px-3 py-3 text-center text-sm font-medium text-stone-700">
+                    <span className="mx-auto mb-2 flex h-10 w-10 items-center justify-center rounded-2xl bg-[#f6f1e7] text-stone-700">
                       <AppIcon module={item.module} />
                     </span>
                     {item.label}
@@ -105,7 +109,7 @@ export function AppShell({
                 ))}
               </div>
               <form action={logoutAction} className="mt-4">
-                <button type="submit" className="w-full rounded-[20px] border border-stone-300 px-4 py-3 text-sm font-semibold text-stone-700">
+                <button type="submit" className="w-full rounded-[20px] border border-[rgba(32,26,18,0.14)] bg-white/75 px-4 py-3 text-sm font-semibold text-stone-700">
                   Cerrar sesion
                 </button>
               </form>

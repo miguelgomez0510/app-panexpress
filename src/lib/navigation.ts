@@ -11,8 +11,8 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", module: "dashboard", description: "Vision ejecutiva del negocio", permissions: ["dashboard.view"] },
-  { href: "/ventas", label: "Ventas mostrador", module: "sales", description: "Registro VP y control diario", permissions: ["sales.view", "sales.view_own", "sales.create"] },
-  { href: "/despachos", label: "Despachos tiendas", module: "dispatches", description: "VT, credito y entregas", permissions: ["dispatch.view"] },
+  { href: "/ventas", label: "Ventas", module: "sales", description: "Registro VP y control diario", permissions: ["sales.view", "sales.view_own", "sales.create"] },
+  { href: "/despachos", label: "Despachos", module: "dispatches", description: "VT, credito y entregas", permissions: ["dispatch.view"] },
   { href: "/recaudos", label: "Recaudos", module: "collections", description: "Abonos y pagos recibidos", permissions: ["collections.view"] },
   { href: "/produccion", label: "Produccion", module: "production", description: "Produccion diaria y merma", permissions: ["production.view"] },
   { href: "/inventario", label: "Inventario", module: "inventory", description: "Insumos y alertas de stock", permissions: ["inventory.view"] },

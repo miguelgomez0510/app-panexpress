@@ -27,7 +27,7 @@ export function ExportButton({ fileName, rows }: { fileName: string; rows: Repor
   };
 
   return (
-    <button type="button" onClick={handleDownload} className="rounded-full border border-stone-300 bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-brand hover:text-brand">
+    <button type="button" onClick={handleDownload} className="rounded-full border border-[rgba(32,26,18,0.12)] bg-white px-4 py-2.5 text-sm font-semibold text-stone-700 transition hover:border-brand hover:bg-[#fbf3de] hover:text-stone-950">
       Exportar CSV
     </button>
   );
